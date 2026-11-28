@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="google-site-verification" content="OTz5hFvPD3NfqEf2rl2jibFupxelV5oxyEwMmhG0KDo" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PXL-CODE ENGINE v5.0 — Ultra Compact + Gzip</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: IBM Plex Sans Arabic + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Pure Matte Solid-Black Engineering Base */
+    html, body {
+      background-color: #000000;
+      color: #ffffff;
+      overscroll-behavior: none;
+    }
+
+    /* Crisp Pixelated Rendering — Zero Browser Smoothing */
+    canvas {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Hairline Monochrome Scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #222222;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555555;
+    }
+
+    /* Subtle Technical Dot Grid for Image Stage */
+    .stage-grid {
+      background-color: #000000;
+      background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Screen Visibility */
+    .view-screen {
+      display: none;
+    }
+    .view-screen.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans antialiased selection:bg-white selection:text-black overflow-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HOME SCREEN (الشاشة الرئيسية السوداء الصريحة + زر شرح اللغة)  -->
+  <!-- ===================================================================== -->
+  <section id="view-home" class="view-screen active relative h-[100dvh] w-full flex-col items-center justify-center bg-black px-6">
+    <!-- Question Mark Button (?) — Explains PXL-CODE v5.0 -->
+    <button id="home-btn-help" type="button" title="شرح لغة PXL-CODE v5.0" aria-label="شرح لغة PXL-CODE"
+      class="absolute top-4 left-4 w-10 h-10 bg-[#0a0a0a] hover:bg-white border border-[#222222] hover:border-white text-[#cccccc] hover:text-black font-bold text-lg flex items-center justify-center transition-colors duration-150 cursor-pointer">
+      ؟
+    </button>
+
+    <div class="w-full max-w-md flex flex-col items-center">
+      <!-- Minimal Architectural Header -->
+      <div class="mb-7 flex flex-col items-center gap-4">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="37" height="37" stroke="#222222" />
+          <rect x="7" y="7" width="8" height="8" fill="#FFFFFF" />
+          <rect x="15" y="15" width="8" height="8" fill="#FFFFFF" />
+          <rect x="23" y="7" width="8" height="8" fill="#222222" />
+          <rect x="7" y="23" width="8" height="8" fill="#222222" />
+          <rect x="23" y="23" width="8" height="8" fill="#FFFFFF" />
+        </svg>
+        <div class="text-center">
+          <h1 class="font-mono text-2xl sm:text-3xl font-bold tracking-[0.2em] text-white" dir="ltr">PXL-CODE ENGINE</h1>
+          <p class="font-mono text-[11px] tracking-[0.14em] text-[#888888] mt-1.5" dir="ltr">v5.0 // ULTRA COMPACT // AUTO-PALETTE // GZIP</p>
+        </div>
+      </div>
+
+      <div class="w-full h-px bg-[#222222] mb-8"></div>
+
+      <!-- Global Hidden .pxl File Input (Supports Gzip Binary & Plain Text .pxl v4/v5) -->
+      <input id="pxl-file-input" type="file" accept=".pxl,.txt" class="hidden" />
+
+      <!-- Strictly TWO Sharp Rectangular Entry Buttons -->
+      <div class="w-full flex flex-col gap-3.5">
+        <!-- 1. Programmer Mode -->
+        <button id="home-btn-dev" type="button"
+          class="group w-full text-right bg-[#0a0a0a] hover:bg-[#121212] active:bg-[#1a1a1a] border border-[#222222] hover:border-white transition-colors duration-150 px-5 py-5 flex items-center justify-between cursor-pointer">
+          <div>
+            <div class="text-base sm:text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="font-mono text-xs text-[#888888] group-hover:text-white transition-colors">01</span>
+              <span>وضع المبرمج</span>
+            </div>
+            <p class="text-xs text-[#888888] mt-1 pr-6">كتابة وتعديل كود PXL-CODE مباشرة (يدعم v5 و v4)</p>
+          </div>
+          <svg class="w-5 h-5 text-[#666666] group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </button>
+
+        <!-- 2. Upload Image -->
+        <button id="home-btn-upload" type="button"
+          class="group w-full text-right bg-[#0a0a0a] hover:bg-[#121212] active:bg-[#1a1a1a] border border-[#222222] hover:border-white transition-colors duration-150 px-5 py-5 flex items-center justify-between cursor-pointer">
+          <div>
+            <div class="text-base sm:text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="font-mono text-xs text-[#888888] group-hover:text-white transition-colors">02</span>
+              <span>إدخال صورة</span>
+            </div>
+            <p class="text-xs text-[#888888] mt-1 pr-6">تحويل صورة إلى كود مضغوط بدقة 144 — 1444 بدون دمج ألوان</p>
+          </div>
+          <svg class="w-5 h-5 text-[#666666] group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="3" width="18" height="18"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </button>
+
+        <!-- Clean Secondary Button: Open .pxl (Compressed Binary or Plain Text) -->
+        <button id="home-btn-open-pxl" type="button"
+          class="w-full bg-black hover:bg-[#0f0f0f] active:bg-[#161616] border border-[#222222] hover:border-[#10b981] text-[#cccccc] hover:text-white transition-colors duration-150 px-5 py-3.5 flex items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold cursor-pointer mt-1">
+          <span>📂 فتح ملف .pxl (مضغوط أو نصي)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: PROGRAMMER MODE (وضع المبرمج — Editable)                      -->
+  <!-- ===================================================================== -->
+  <section id="view-dev" class="view-screen h-[100dvh] w-full flex-col bg-black">
+    <!-- Compact Top Bar -->
+    <header class="shrink-0 bg-[#0a0a0a] border-b border-[#222222] px-3 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <!-- Home -->
+        <button id="dev-btn-home" type="button" title="رجوع للرئيسية"
+          class="p-2 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-[#888888] hover:text-white transition-colors cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          </svg>
+        </button>
+
+        <!-- Upload Image Shortcut -->
+        <button id="dev-btn-upload" type="button"
+          class="px-3 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-xs font-semibold text-white flex items-center gap-1.5 transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>إدخال صورة</span>
+        </button>
+
+        <!-- Open .pxl File -->
+        <button id="dev-btn-open-pxl" type="button" title="فتح ملف .pxl مضغوط أو نصي"
+          class="px-2.5 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-[#10b981] text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer">
+          📂 فتح .pxl
+        </button>
+
+        <div class="w-px h-5 bg-[#222222] mx-0.5 hidden sm:block"></div>
+
+        <!-- Lightbulb 16x16 Example -->
+        <button id="dev-btn-bulb" type="button" title="تحميل مثال اللمبة 16x16 بصيغة v5"
+          class="px-2.5 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-[#666666] text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer">
+          💡 مثال اللمبة
+        </button>
+
+        <!-- Save Compressed Binary+Gzip .pxl File -->
+        <button id="dev-btn-save-pxl" type="button" title="حفظ ملف .pxl مضغوط (Bytes + Gzip)"
+          class="px-2.5 py-1.5 bg-black hover:bg-[#10b981] border border-[#10b981] text-xs font-semibold text-[#10b981] hover:text-black transition-colors cursor-pointer">
+          💾 حفظ .pxl مضغوط
+        </button>
+      </div>
+
+      <!-- Small Toggle Button -> Compile & View Image -->
+      <button id="dev-btn-to-image" type="button"
+        class="shrink-0 px-3 py-1.5 bg-white hover:bg-[#e5e5e5] active:bg-[#cccccc] text-black text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>عرض الصورة</span>
+      </button>
+    </header>
+
+    <!-- Full-Height Editable Monospace LTR Code Editor -->
+    <div class="flex-1 min-h-0 flex bg-black relative" dir="ltr">
+      <div id="editor-gutter"
+        class="w-11 py-4 bg-[#050505] border-r border-[#1a1a1a] text-[#555555] font-mono text-[12px] leading-[1.65] text-right pr-2.5 select-none overflow-hidden shrink-0">1</div>
+      <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+        class="flex-1 w-full h-full bg-black text-white font-mono text-[13px] leading-[1.65] p-4 resize-none outline-none whitespace-pre overflow-auto placeholder:text-[#333333]"
+        placeholder="ph=16x16&#10;clr:W=ffffff,K=000000&#10;W*16"></textarea>
+    </div>
+
+    <!-- Live Status Bar -->
+    <footer class="shrink-0 bg-[#0a0a0a] border-t border-[#222222] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-3 font-mono text-[#888888]" dir="ltr">
+        <span id="dev-stat-lines">0 lines</span>
+        <span class="text-[#333333]">|</span>
+        <span id="dev-stat-chars">0 chars</span>
+        <span class="text-[#333333]">|</span>
+        <span id="dev-stat-dims" class="text-white">--</span>
+      </div>
+      <div id="dev-stat-msg" class="text-xs font-medium text-[#10b981] truncate max-w-full">
+        جاهز
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: GIANT IMAGE UPLOAD SCREEN (شاشة إدخال صورة)                   -->
+  <!-- ===================================================================== -->
+  <section id="view-upload" class="view-screen h-[100dvh] w-full flex-col bg-black">
+    <!-- Top Back Bar -->
+    <header class="shrink-0 bg-[#0a0a0a] border-b border-[#222222] px-3 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button id="upload-btn-back" type="button"
+          class="px-3 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-xs text-white flex items-center gap-1.5 transition-colors cursor-pointer">
+          <span>← رجوع</span>
+        </button>
+        <button id="upload-btn-dev" type="button"
+          class="px-3 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-[#666666] text-xs text-[#888888] hover:text-white transition-colors cursor-pointer">
+          وضع المبرمج
+        </button>
+      </div>
+
+      <button id="upload-btn-repick" type="button"
+        class="hidden px-3 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-xs text-white transition-colors cursor-pointer">
+        تغيير الصورة
+      </button>
+    </header>
+
+    <input id="file-input" type="file" accept="image/*" class="hidden" />
+
+    <!-- STEP A: Massive Full-Viewport Dropzone / Button -->
+    <div id="upload-step-a" class="flex-1 min-h-0 p-4 sm:p-6 flex">
+      <button id="giant-upload-zone" type="button"
+        class="w-full h-full bg-[#0a0a0a] hover:bg-[#101010] active:bg-[#161616] border border-dashed border-[#333333] hover:border-white transition-colors duration-150 flex flex-col items-center justify-center gap-5 p-6 cursor-pointer focus:outline-none">
+        <div class="w-16 h-16 border border-[#222222] bg-black flex items-center justify-center">
+          <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </div>
+        <div class="text-center">
+          <p class="text-xl sm:text-2xl font-bold text-white">اضغط لاختيار صورة أو اسحبها هنا</p>
+          <p class="font-mono text-[11px] text-[#888888] mt-3" dir="ltr">144PX — 1444PX // NEAREST-NEIGHBOR</p>
+        </div>
+      </button>
+    </div>
+
+    <!-- STEP B: Preview Thumbnail + Resolution Selector + Confirm -->
+    <div id="upload-step-b" class="hidden flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
+      <div class="max-w-lg mx-auto w-full flex flex-col gap-5 pb-6">
+        <!-- Preview Thumbnail -->
+        <div class="bg-[#0a0a0a] border border-[#222222] p-3 flex flex-col items-center gap-2.5">
+          <div class="w-full max-h-52 flex items-center justify-center overflow-hidden bg-black border border-[#222222] p-2">
+            <img id="upload-preview-img" src="" alt="معاينة الصورة" class="max-h-48 max-w-full object-contain" />
+          </div>
+          <div class="w-full flex items-center justify-between text-xs px-1">
+            <span id="upload-file-name" class="text-[#888888] truncate max-w-[60%]">image.png</span>
+            <span id="upload-orig-dims" class="font-mono text-white" dir="ltr">0 × 0</span>
+          </div>
+        </div>
+
+        <!-- Pixel Resolution Options: 144..1444 -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-sm font-bold text-white">اختر دقة البكسل</h2>
+            <span id="upload-target-preview" class="font-mono text-xs text-[#10b981]" dir="ltr">→ 144 × 144 px</span>
+          </div>
+          <div id="upload-res-grid" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- Prominent Confirm Button ("إتمام") -->
+        <button id="upload-btn-confirm" type="button"
+          class="w-full py-3.5 bg-white hover:bg-[#e5e5e5] active:bg-[#cccccc] text-black font-bold text-base tracking-wide transition-colors cursor-pointer">
+          إتمام
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: IMAGE VIEWER SCREEN (شاشة عرض الصورة)                         -->
+  <!-- ===================================================================== -->
+  <section id="view-viewer" class="view-screen h-[100dvh] w-full flex-col bg-black relative">
+    <!-- Compact Top Bar -->
+    <header class="shrink-0 bg-[#0a0a0a] border-b border-[#222222] px-3 py-2 flex items-center justify-between gap-2 z-20">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <!-- Small Button "المبرمج" -> Editable Programmer Mode (NO COPY) -->
+        <button id="viewer-btn-dev" type="button"
+          class="px-3 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>المبرمج</span>
+        </button>
+
+        <!-- New Photo -->
+        <button id="viewer-btn-new-photo" type="button"
+          class="px-2.5 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer">
+          صورة جديدة
+        </button>
+
+        <!-- Open .pxl File -->
+        <button id="viewer-btn-open-pxl" type="button"
+          class="px-2.5 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-[#10b981] text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer">
+          📂 فتح .pxl
+        </button>
+
+        <!-- Save PNG (via canvas.toBlob) -->
+        <button id="viewer-btn-download" type="button"
+          class="px-2.5 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer">
+          💾 حفظ PNG
+        </button>
+
+        <!-- Save Compressed Binary+Gzip .pxl -->
+        <button id="viewer-btn-save-pxl-bin" type="button"
+          class="px-2.5 py-1.5 bg-black hover:bg-[#10b981] border border-[#10b981] text-xs font-semibold text-[#10b981] hover:text-black transition-colors cursor-pointer">
+          🗜️ حفظ .pxl مضغوط
+        </button>
+      </div>
+
+      <!-- Very Slim Compact Pixel Resolution Pill/Bar (Shown when uploaded image is active) -->
+      <button id="res-strip-trigger" type="button" title="تغيير دقة البكسل"
+        class="hidden px-2.5 py-1 bg-black hover:bg-[#161616] border border-[#333333] hover:border-white text-[11px] font-mono text-white flex items-center gap-1.5 transition-colors cursor-pointer shrink-0" dir="ltr">
+        <span class="w-1.5 h-1.5 bg-[#10b981] inline-block"></span>
+        <span id="res-strip-label">144px</span>
+        <span class="text-[#888888] text-[10px]">▾</span>
+      </button>
+    </header>
+
+    <!-- Compression Stats Banner (Shown on Binary+Gzip Save / Load) -->
+    <div id="compression-stats-bar"
+      class="hidden shrink-0 bg-[#050505] border-b border-[#222222] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] z-20">
+      <div class="flex items-center gap-2 text-[#10b981] font-medium">
+        <span class="font-mono font-bold" dir="ltr">[PXLB+GZIP]</span>
+        <span id="compression-stats-text">تم الضغط بنجاح</span>
+      </div>
+      <button id="compression-stats-close" type="button" class="text-[#666666] hover:text-white font-mono px-1 cursor-pointer">✕</button>
+    </div>
+
+    <!-- Main Viewport -->
+    <div id="viewer-stage" class="flex-1 min-h-0 stage-grid relative overflow-auto flex items-center justify-center p-4">
+      <!-- Missing Lines Warning -->
+      <div id="viewer-warning-badge"
+        class="hidden absolute top-3 right-3 z-10 bg-black/95 border border-[#f59e0b] text-[#f59e0b] px-2.5 py-1 text-[11px] font-medium">
+      </div>
+
+      <!-- Zoom & Dimensions Floating Controls (Top-Left) -->
+      <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5 bg-black/90 border border-[#222222] px-2 py-1">
+        <span id="viewer-dims-badge" class="font-mono text-[11px] text-[#888888]" dir="ltr">16×16</span>
+        <span class="text-[#333333]">|</span>
+        <select id="viewer-zoom-select" aria-label="مستوى التكبير"
+          class="bg-black text-white text-[11px] outline-none cursor-pointer">
+          <option value="fit" selected>تلقائي</option>
+          <option value="1">1x</option>
+          <option value="2">2x</option>
+          <option value="4">4x</option>
+          <option value="10">10x</option>
+          <option value="20">20x</option>
+        </select>
+      </div>
+
+      <!-- Crisp Pixelated Canvas -->
+      <div id="canvas-frame" class="relative border border-[#222222] bg-black leading-none shrink-0">
+        <canvas id="viewer-canvas" class="block cursor-crosshair"></canvas>
+      </div>
+
+      <!-- Interactive Pixel Inspector Bar -->
+      <div id="pixel-inspector"
+        class="hidden absolute bottom-3 right-3 z-10 bg-black/95 border border-[#333333] px-2.5 py-1.5 flex items-center gap-2.5 text-[11px] font-mono pointer-events-none" dir="ltr">
+        <span id="inspector-swatch" class="w-4 h-4 border border-[#555555] shrink-0"></span>
+        <span id="inspector-text" class="text-white">row 1 | px 1 | #000000</span>
+      </div>
+    </div>
+
+    <!-- Bottom Prominent Full-Width Button: ONLY button that auto-copies & opens Read-Only Code Viewer -->
+    <footer class="shrink-0 bg-[#0a0a0a] border-t border-[#222222] p-2.5 z-20">
+      <button id="viewer-btn-view-code" type="button"
+        class="w-full py-3 bg-white hover:bg-[#e5e5e5] active:bg-[#cccccc] text-black text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span>عرض الكود</span>
+      </button>
+    </footer>
+
+    <!-- EXPANDED LARGE RESOLUTION LIST OVERLAY -->
+    <div id="res-expand-panel" class="hidden fixed inset-0 z-40 bg-black/90 flex items-center justify-center p-4">
+      <div class="w-full max-w-md max-h-[90dvh] bg-[#0a0a0a] border border-[#333333] flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-[#222222] flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="text-sm font-bold text-white">تغيير دقة البكسل</h3>
+            <p class="text-[11px] text-[#888888] mt-0.5">اختر الدقة ليتم تعديل الصورة والكود فوراً</p>
+          </div>
+          <button id="res-panel-close" type="button"
+            class="w-8 h-8 flex items-center justify-center bg-black hover:bg-[#1a1a1a] border border-[#222222] text-[#888888] hover:text-white font-mono text-sm cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <div id="viewer-res-list" class="p-3 flex flex-col gap-2 overflow-y-auto"></div>
+
+        <div class="px-4 py-2.5 border-t border-[#222222] bg-black text-[11px] text-[#888888] flex items-center justify-between shrink-0">
+          <span>تحويل نقي بدون دمج ألوان</span>
+          <span class="font-mono text-[#10b981]" dir="ltr">NEAREST-NEIGHBOR</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: READ-ONLY CODE VIEWER (مشاهد فقط — آخر 100 سطر)               -->
+  <!-- ===================================================================== -->
+  <section id="view-readonly" class="view-screen h-[100dvh] w-full flex-col bg-black">
+    <!-- Header: Back to Image + Download Compressed .pxl + Download Text .pxl + Read-Only Lock Badge -->
+    <header class="shrink-0 bg-[#0a0a0a] border-b border-[#222222] px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="ro-btn-back-image" type="button"
+          class="px-3 py-1.5 bg-white hover:bg-[#e5e5e5] active:bg-[#cccccc] text-black text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+          <span>← رجوع للصورة</span>
+        </button>
+        <button id="ro-btn-download-bin" type="button"
+          class="px-3 py-1.5 bg-black hover:bg-[#10b981] border border-[#10b981] text-[#10b981] hover:text-black text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+          <span>🗜️ تحميل .pxl مضغوط (Bytes + Gzip)</span>
+        </button>
+        <button id="ro-btn-download-full" type="button"
+          class="px-3 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-[#cccccc] hover:text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+          <span>📄 تحميل .pxl نصي</span>
+        </button>
+        <button id="ro-btn-home" type="button"
+          class="px-2.5 py-1.5 bg-black hover:bg-[#141414] border border-[#222222] hover:border-white text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer">
+          الرئيسية
+        </button>
+      </div>
+
+      <!-- Prominent Read-Only Badge -->
+      <div class="px-2.5 py-1 bg-black border border-[#222222] text-[#888888] text-[11px] font-bold flex items-center gap-1.5 select-none">
+        <svg class="w-3.5 h-3.5 shrink-0 text-[#10b981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="0" ry="0"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>مشاهد فقط (غير قابل للتعديل)</span>
+      </div>
+    </header>
+
+    <!-- Info Strip: Last 100 Lines Indicator + Copy Status -->
+    <div class="shrink-0 bg-[#050505] border-b border-[#222222] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <span id="ro-range-indicator" class="text-[#cccccc] font-medium">
+        مشاهد فقط • عرض آخر 100 سطر من أصل 0 سطر
+      </span>
+      <span id="ro-copy-status" class="text-[#10b981] font-bold">
+        ✓ تم النسخ تلقائياً
+      </span>
+    </div>
+
+    <!-- Strictly Non-Editable Last-100-Lines Code Container -->
+    <div id="ro-scroll-container" class="flex-1 min-h-0 overflow-auto bg-black p-4 select-none" dir="ltr">
+      <pre id="ro-code-display" class="font-mono text-[12px] sm:text-[13px] leading-[1.65] text-[#e5e5e5] whitespace-pre overflow-auto m-0"></pre>
+    </div>
+
+    <!-- Read-Only Status Footer -->
+    <footer class="shrink-0 bg-[#0a0a0a] border-t border-[#222222] px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+      <span id="ro-stat-summary" class="font-mono text-[#888888]" dir="ltr">0 lines | 0 chars</span>
+      <span class="text-[#888888]">عرض آخر 100 سطر فقط لتجنب تهنيج الجهاز</span>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LANGUAGE GUIDE MODAL (دليل لغة PXL-CODE v5.0 من زر "؟" في اللوبي)     -->
+  <!-- ===================================================================== -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg max-h-[90dvh] bg-[#0a0a0a] border border-[#333333] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 py-3 border-b border-[#222222] flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">دليل لغة PXL-CODE v5.0</h2>
+          <p class="text-[11px] text-[#888888] mt-0.5">لغة رسم البكسل المضغوطة — بدون مسافات أو سطور زائدة</p>
+        </div>
+        <button id="help-modal-close" type="button"
+          class="w-8 h-8 flex items-center justify-center bg-black hover:bg-[#1a1a1a] border border-[#222222] text-[#888888] hover:text-white font-mono text-sm cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-4 flex flex-col gap-4 overflow-y-auto text-xs sm:text-[13px] leading-relaxed text-[#d4d4d4]">
+        <!-- Rule 1 -->
+        <div class="bg-black border border-[#222222] p-3">
+          <div class="font-bold text-white mb-1 flex items-center justify-between">
+            <span>1. الأبعاد (السطر الأول)</span>
+            <code class="font-mono text-[#10b981]" dir="ltr">ph=WxH</code>
+          </div>
+          <p class="text-[#999999]">بيحدد عرض وطول الصورة بالبكسل (من 1 لحد 1444). مثال: <code class="font-mono text-white" dir="ltr">ph=10x5</code></p>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="bg-black border border-[#222222] p-3">
+          <div class="font-bold text-white mb-1 flex items-center justify-between">
+            <span>2. قاموس الألوان التلقائي</span>
+            <code class="font-mono text-[#10b981]" dir="ltr">clr:W=ffffff,K=000000</code>
+          </div>
+          <p class="text-[#999999] mb-2">أي لون يتكرر في أكتر من 3 سطور بياخد حرف مختصر بدل كود اللون الطويل (وبدون علامة #):</p>
+          <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 font-mono text-[11px] text-[#cccccc]" dir="ltr">
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">W = White</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">K = Black</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">R = Red</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">G = Green</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">B = Blue</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">Y = Yellow</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">O = Orange</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">P = Purple</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">C = Cyan</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">M = Pink</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">N = Brown</span>
+            <span class="bg-[#0a0a0a] border border-[#222222] px-1.5 py-0.5">E = Grey</span>
+          </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="bg-black border border-[#222222] p-3">
+          <div class="font-bold text-white mb-1">3. رسم السطور (بالترتيب بدون كلمة line)</div>
+          <ul class="space-y-1.5 text-[#999999]">
+            <li>• لو السطر كله لون واحد، اكتب اللون بس: <code class="font-mono text-white" dir="ltr">W</code></li>
+            <li>• لو فيه بكسلات بألوان تانية، حط نقطتين <code class="font-mono text-[#10b981]" dir="ltr">:</code> وبعدها التعديلات:
+              <code class="font-mono text-white block mt-1 bg-[#0a0a0a] border border-[#222222] px-2 py-1" dir="ltr">W:4-7=K,9=R</code>
+              <span class="text-[11px] block mt-0.5">معناها: السطر كله أبيض، ما عدا من 4 لـ 7 أسود، وبكسل 9 أحمر.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="bg-black border border-[#222222] p-3">
+          <div class="font-bold text-white mb-1 flex items-center justify-between">
+            <span>4. تكرار السطور المتشابهة</span>
+            <code class="font-mono text-[#10b981]" dir="ltr">*عدد</code>
+          </div>
+          <p class="text-[#999999]">لو نفس السطر متكرر ورا بعض، اكتب نجمة والعدد: <code class="font-mono text-white" dir="ltr">W*5</code> بترسم 5 سطور أبيض ورا بعض.</p>
+        </div>
+
+        <!-- Mini Example -->
+        <div class="bg-black border border-[#222222] p-3">
+          <div class="font-bold text-white mb-1.5">مثال كامل (صورة 10×5):</div>
+          <pre class="font-mono text-[12px] leading-relaxed text-[#10b981] bg-[#050505] border border-[#1a1a1a] p-2.5 overflow-x-auto m-0" dir="ltr">ph=10x5
+clr:W=ffffff,K=000000,R=ef4444
+W*2
+W:4-7=K
+W:4=K,5-6=R,7=K
+W</pre>
+          <p class="text-[11px] text-[#888888] mt-2">ملاحظة: المحرك لسه بيدعم كود النسخة القديمة <code class="font-mono text-[#cccccc]" dir="ltr">v4 (photo= / line 1:)</code> تلقائياً.</p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-4 py-3 border-t border-[#222222] bg-black flex items-center justify-between gap-2 shrink-0">
+        <button id="help-btn-try-mini" type="button"
+          class="px-3 py-2 bg-[#0a0a0a] hover:bg-[#161616] border border-[#10b981] text-[#10b981] text-xs font-bold transition-colors cursor-pointer">
+          جرّب المثال في المحرر
+        </button>
+        <button id="help-btn-ok" type="button"
+          class="px-5 py-2 bg-white hover:bg-[#e5e5e5] text-black text-xs font-bold transition-colors cursor-pointer">
+          فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NON-BLOCKING PROCESSING OVERLAY                                       -->
+  <!-- ===================================================================== -->
+  <div id="processing-overlay" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-xs border border-[#222222] bg-[#0a0a0a] p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between text-xs">
+        <span id="processing-label" class="font-bold text-white">جاري التحويل...</span>
+        <span id="processing-pct" class="font-mono text-[#10b981]" dir="ltr">0%</span>
+      </div>
+      <div class="w-full h-1 bg-[#222222] overflow-hidden">
+        <div id="processing-bar" class="h-full bg-[#10b981] w-0 transition-all duration-75"></div>
+      </div>
+      <p id="processing-sub" class="font-mono text-[11px] text-[#888888] text-center" dir="ltr">PXL-CODE v5 // ZERO BLENDING</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CRISP TOAST NOTIFICATION (No alert/confirm)                           -->
+  <!-- ===================================================================== -->
+  <div id="toast"
+    class="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-white text-black px-4 py-2 text-xs font-bold border border-[#222222] pointer-events-none opacity-0 transition-opacity duration-200 whitespace-nowrap">
+    تم
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS, PALETTES & RESOLUTION DEFINITIONS (144px to 1444px)
+      // =========================================================================
+      const MAX_DIMENSION = 1444;
+      const READONLY_LAST_LINES = 100;
+      const MAX_SAFE_CLIPBOARD_CHARS = 1500000; // ~1.5MB safe limit for clipboard
+      const MAX_EXEC_COPY_CHARS = 750000;       // Safe limit for execCommand fallback
+      const AUTO_PALETTE_MIN_ROWS = 4;          // Color appears in MORE than 3 rows (> 3)
+
+      const RESOLUTIONS = [
+        { value: 144,  label: '144px',  tag: 'خفيف جداً وسريع' },
+        { value: 240,  label: '240px',  tag: 'متوسط وسلس' },
+        { value: 360,  label: '360px',  tag: 'واضح ومناسب' },
+        { value: 480,  label: '480px',  tag: 'دقة عالية' },
+        { value: 720,  label: '720px',  tag: 'HD Pixel' },
+        { value: 1080, label: '1080px', tag: 'Full HD Pixel' },
+        { value: 1444, label: '1444px', tag: 'أقصى دقة' },
+      ];
+
+      const NAMED_COLORS = {
+        black: '#000000',
+        white: '#ffffff',
+        red: '#ef4444',
+        green: '#22c55e',
+        blue: '#3b82f6',
+        yellow: '#fde047',
+        orange: '#f97316',
+        purple: '#a855f7',
+        gray: '#64748b',
+        grey: '#64748b',
+        cyan: '#06b6d4',
+        pink: '#ec4899',
+        lime: '#84cc16',
+        gold: '#eab308',
+        silver: '#cbd5e1',
+        navy: '#1e3a8a',
+        teal: '#14b8a6',
+        maroon: '#7f1d1d',
+        transparent: 'rgba(0,0,0,0)',
+      };
+
+      // Precomputed 0-255 -> 2-char hex lookup table for fast encoding
+      const BYTE_TO_HEX = new Array(256);
+      for (let i = 0; i < 256; i++) {
+        BYTE_TO_HEX[i] = i.toString(16).padStart(2, '0');
+      }
+
+      // Clean 16x16 Lightbulb example in Ultra-Compact PXL-CODE v5.0
+      const BULB_EXAMPLE = [
+        'ph=16x16',
+        'clr:B=0f172a,K=000000,Y=fde047,W=ffffff,Y2=facc15',
+        'B',
+        'B:7-10=K',
+        'B:6=K,7-10=fef08a,11=K',
+        'B:5=K,6-11=Y,12=K',
+        'B:5=K,6-7=Y,8-9=W,10-11=Y,12=K*2',
+        'B:5=K,6-11=Y,12=K',
+        'B:6=K,7-10=Y2,11=K',
+        'B:6=K,7=Y2,8-9=K,10=Y2,11=K',
+        'B:7=K,8-9=eab308,10=K',
+        'B:7-10=K',
+        'B:7=K,8-9=94a3b8,10=K',
+        'B:7-10=K',
+        'B:7=K,8-9=64748b,10=K',
+        'B:8-9=K',
+        'B',
+      ].join('\n');
+
+      // Mini 10x5 example from the Help Guide
+      const MINI_GUIDE_EXAMPLE = [
+        'ph=10x5',
+        'clr:W=ffffff,K=000000,R=ef4444',
+        'W*2',
+        'W:4-7=K',
+        'W:4=K,5-6=R,7=K',
+        'W',
+      ].join('\n');
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        currentView: 'home',
+        previousView: 'home',
+        // Programmer Mode editable code (isolated from uploaded photo generated code)
+        devCode: BULB_EXAMPLE,
+        // Active viewer payload stored as Array of lines (prevents giant string OOM crashes)
+        viewerSource: 'dev',         // 'dev' | 'photo'
+        viewerLines: BULB_EXAMPLE.split('\n'),
+        viewerTotalChars: BULB_EXAMPLE.length,
+        viewerWidth: 16,
+        viewerHeight: 16,
+        viewerImageData: null,
+        // Uploaded image state
+        selectedRes: 144,
+        pendingImage: null,
+        pendingFileName: '',
+        photoSourceBuffer: null,     // { width, height, data: Uint8ClampedArray }
+        // Async job cancellation guard
+        isConverting: false,
+        convertJobId: 0,
+      };
+
+      // =========================================================================
+      // 3. DOM REFERENCES
+      // =========================================================================
+      const views = {
+        home: document.getElementById('view-home'),
+        dev: document.getElementById('view-dev'),
+        upload: document.getElementById('view-upload'),
+        viewer: document.getElementById('view-viewer'),
+        readonly: document.getElementById('view-readonly'),
+      };
+
+      // Help Modal
+      const helpModal = document.getElementById('help-modal');
+
+      // Programmer Mode
+      const codeEditor = document.getElementById('code-editor');
+      const editorGutter = document.getElementById('editor-gutter');
+      const devStatLines = document.getElementById('dev-stat-lines');
+      const devStatChars = document.getElementById('dev-stat-chars');
+      const devStatDims = document.getElementById('dev-stat-dims');
+      const devStatMsg = document.getElementById('dev-stat-msg');
+
+      // Global .pxl file input & Compression Stats Bar
+      const pxlFileInput = document.getElementById('pxl-file-input');
+      const compressionStatsBar = document.getElementById('compression-stats-bar');
+      const compressionStatsText = document.getElementById('compression-stats-text');
+
+      // Upload Screen
+      const fileInput = document.getElementById('file-input');
+      const uploadStepA = document.getElementById('upload-step-a');
+      const uploadStepB = document.getElementById('upload-step-b');
+      const giantUploadZone = document.getElementById('giant-upload-zone');
+      const uploadBtnRepick = document.getElementById('upload-btn-repick');
+      const uploadPreviewImg = document.getElementById('upload-preview-img');
+      const uploadFileName = document.getElementById('upload-file-name');
+      const uploadOrigDims = document.getElementById('upload-orig-dims');
+      const uploadTargetPreview = document.getElementById('upload-target-preview');
+      const uploadResGrid = document.getElementById('upload-res-grid');
+
+      // Image Viewer
+      const viewerStage = document.getElementById('viewer-stage');
+      const viewerCanvas = document.getElementById('viewer-canvas');
+      const viewerCtx = viewerCanvas.getContext('2d', { willReadFrequently: true });
+      const viewerDimsBadge = document.getElementById('viewer-dims-badge');
+      const viewerZoomSelect = document.getElementById('viewer-zoom-select');
+      const viewerWarningBadge = document.getElementById('viewer-warning-badge');
+      const resStripTrigger = document.getElementById('res-strip-trigger');
+      const resStripLabel = document.getElementById('res-strip-label');
+      const resExpandPanel = document.getElementById('res-expand-panel');
+      const viewerResList = document.getElementById('viewer-res-list');
+      const pixelInspector = document.getElementById('pixel-inspector');
+      const inspectorSwatch = document.getElementById('inspector-swatch');
+      const inspectorText = document.getElementById('inspector-text');
+
+      // Read-Only Code Viewer
+      const roScrollContainer = document.getElementById('ro-scroll-container');
+      const roCodeDisplay = document.getElementById('ro-code-display');
+      const roRangeIndicator = document.getElementById('ro-range-indicator');
+      const roCopyStatus = document.getElementById('ro-copy-status');
+      const roStatSummary = document.getElementById('ro-stat-summary');
+
+      // Processing Overlay & Toast
+      const processingOverlay = document.getElementById('processing-overlay');
+      const processingLabel = document.getElementById('processing-label');
+      const processingPct = document.getElementById('processing-pct');
+      const processingBar = document.getElementById('processing-bar');
+      const processingSub = document.getElementById('processing-sub');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+
+      // =========================================================================
+      // 4. UTILITIES (TOAST, OVERLAY, CLIPBOARD, BLOB DOWNLOAD, NAVIGATION)
+      // =========================================================================
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 3200);
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / 1048576).toFixed(2)} MB`;
+      }
+
+      function showCompressionStats(rawTextBytes, compressedBytes, modeLabel) {
+        const savedPct = rawTextBytes > 0
+          ? Math.max(0, ((1 - compressedBytes / rawTextBytes) * 100)).toFixed(1)
+          : '0.0';
+        const msg = `${modeLabel}: النص ${formatBytes(rawTextBytes)} ← المضغوط ${formatBytes(compressedBytes)} (توفير ${savedPct}%)`;
+        compressionStatsText.textContent = msg;
+        compressionStatsBar.classList.remove('hidden');
+        showToast(msg);
+      }
+
+      function showProcessing(label, sub) {
+        processingLabel.textContent = label || 'جاري التحويل...';
+        processingSub.textContent = sub || 'PXL-CODE v5 // ZERO BLENDING';
+        processingPct.textContent = '0%';
+        processingBar.style.width = '0%';
+        processingOverlay.classList.remove('hidden');
+      }
+
+      function updateProcessing(pct) {
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        processingPct.textContent = `${clamped}%`;
+        processingBar.style.width = `${clamped}%`;
+      }
+
+      function hideProcessing() {
+        processingOverlay.classList.add('hidden');
+      }
+
+      // Safe clipboard helper compatible with both iframes and mobile browsers
+      async function copyTextSafe(text) {
+        if (!text) return false;
+
+        if (text.length <= MAX_EXEC_COPY_CHARS) {
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.top = '-9999px';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.focus();
+            temp.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(temp);
+            if (ok) return true;
+          } catch (_) {
+            // Fall through to async Clipboard API
+          }
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+        return false;
+      }
+
+      // Downloads full PXL-CODE lines array as a Blob (zero giant string allocation)
+      function downloadLinesAsPxlFile(linesArray, filename) {
+        if (!linesArray || !linesArray.length) {
+          showToast('لا يوجد كود للتحميل');
+          return;
+        }
+        try {
+          const parts = new Array(linesArray.length);
+          for (let i = 0; i < linesArray.length; i++) {
+            parts[i] = i < linesArray.length - 1 ? linesArray[i] + '\n' : linesArray[i];
+          }
+          const blob = new Blob(parts, { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename || `pxl-code-${state.viewerWidth}x${state.viewerHeight}.pxl`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          showToast('تم تحميل ملف الكود الكامل (.pxl)');
+        } catch (_) {
+          showToast('تعذر تحميل الملف');
+        }
+      }
+
+      function switchView(target) {
+        if (!views[target]) return;
+        state.previousView = state.currentView;
+        state.currentView = target;
+
+        Object.keys(views).forEach((key) => {
+          views[key].classList.toggle('active', key === target);
+        });
+
+        if (target === 'viewer') {
+          if (state.viewerSource === 'photo' && state.photoSourceBuffer) {
+            resStripTrigger.classList.remove('hidden');
+          } else {
+            resStripTrigger.classList.add('hidden');
+          }
+          pixelInspector.classList.add('hidden');
+          requestAnimationFrame(applyViewerZoom);
+        } else {
+          resExpandPanel.classList.add('hidden');
+        }
+
+        if (target === 'dev') {
+          updateEditorGutter();
+        }
+      }
+
+      function computeScaledDims(origW, origH, maxRes) {
+        if (!origW || !origH) return { w: maxRes, h: maxRes };
+        const ratio = maxRes / Math.max(origW, origH);
+        return {
+          w: Math.max(1, Math.min(MAX_DIMENSION, Math.round(origW * ratio))),
+          h: Math.max(1, Math.min(MAX_DIMENSION, Math.round(origH * ratio))),
+        };
+      }
+
+      function colorIntToHexNoHash(colorInt) {
+        return (
+          BYTE_TO_HEX[(colorInt >> 16) & 255] +
+          BYTE_TO_HEX[(colorInt >> 8) & 255] +
+          BYTE_TO_HEX[colorInt & 255]
+        );
+      }
+
+      // Classify any RGB color into a readable base color letter (W, K, R, G, B, Y, O, P, C, M, N, E)
+      function classifyColorLetter(colorInt) {
+        const r = ((colorInt >> 16) & 255) / 255;
+        const g = ((colorInt >> 8) & 255) / 255;
+        const b = (colorInt & 255) / 255;
+
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const l = (max + min) * 0.5;
+        const d = max - min;
+
+        if (l <= 0.08) return 'K'; // Black
+        if (l >= 0.90 && d <= 0.16) return 'W'; // White
+
+        const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+        if (s <= 0.22) return 'E'; // Grey
+
+        let h = 0;
+        if (d !== 0) {
+          if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+          else if (max === g) h = ((b - r) / d + 2) * 60;
+          else h = ((r - g) / d + 4) * 60;
+        }
+
+        if (h >= 15 && h <= 45 && l < 0.42 && s < 0.78) return 'N'; // Brown
+        if (h < 15 || h >= 345) return 'R'; // Red
+        if (h < 45) return 'O';             // Orange
+        if (h < 70) return 'Y';             // Yellow
+        if (h < 165) return 'G';            // Green
+        if (h < 200) return 'C';            // Cyan
+        if (h < 255) return 'B';            // Blue
+        if (h < 295) return 'P';            // Purple
+        return 'M';                         // Magenta / Pink
+      }
+
+      // =========================================================================
+      // 5. PXL-CODE COMPILER (Supports BOTH v5.0 Ultra-Compact & v4.0 Legacy)
+      // =========================================================================
+      function splitTopLevelCommas(str) {
+        const items = [];
+        let current = '';
+        let depth = 0;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str[i];
+          if (ch === '(') depth++;
+          else if (ch === ')' && depth > 0) depth--;
+          if (ch === ',' && depth === 0) {
+            if (current.trim()) items.push(current.trim());
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        if (current.trim()) items.push(current.trim());
+        return items;
+      }
+
+      function parseColorToRGBA(raw, palette) {
+        if (!raw) return [0, 0, 0, 255];
+        let c = raw.trim().replace(/^["']|["']$/g, '').trim();
+
+        // Check custom palette FIRST (critical so aliases like B, C, E resolve to palette)
+        if (palette && Object.prototype.hasOwnProperty.call(palette, c)) {
+          c = palette[c].trim();
+        }
+
+        const lower = c.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(NAMED_COLORS, lower)) {
+          c = NAMED_COLORS[lower];
+        }
+
+        // Support rgb(r, g, b) or rgba(r, g, b, a)
+        const rgbMatch = c.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
+        if (rgbMatch) {
+          const r = Math.max(0, Math.min(255, parseInt(rgbMatch[1], 10)));
+          const g = Math.max(0, Math.min(255, parseInt(rgbMatch[2], 10)));
+          const b = Math.max(0, Math.min(255, parseInt(rgbMatch[3], 10)));
+          let a = 255;
+          if (rgbMatch[4] !== undefined) {
+            const parsedA = parseFloat(rgbMatch[4]);
+            a = parsedA <= 1 ? Math.round(parsedA * 255) : Math.max(0, Math.min(255, Math.round(parsedA)));
+          }
+          return [r, g, b, a];
+        }
+
+        // Hex color parsing (#fff, #ffff, #ffffff, #ffffffff, or without #)
+        let h = c.startsWith('#') ? c.slice(1) : c;
+        if (!/^[0-9a-fA-F]+$/.test(h)) return [0, 0, 0, 255];
+
+        if (h.length === 3) {
+          h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        } else if (h.length === 4) {
+          if (h.toLowerCase() === 'ffff') return [255, 255, 255, 255];
+          if (h === '0000') return [0, 0, 0, 255];
+          const r = parseInt(h[0] + h[0], 16);
+          const g = parseInt(h[1] + h[1], 16);
+          const b = parseInt(h[2] + h[2], 16);
+          const a = parseInt(h[3] + h[3], 16);
+          return [r, g, b, a];
+        } else if (h.length === 8) {
+          return [
+            parseInt(h.slice(0, 2), 16),
+            parseInt(h.slice(2, 4), 16),
+            parseInt(h.slice(4, 6), 16),
+            parseInt(h.slice(6, 8), 16),
+          ];
+        } else if (h.length < 6) {
+          h = h.padEnd(6, h[h.length - 1] || '0');
+        }
+
+        const num = parseInt(h.slice(0, 6), 16);
+        if (isNaN(num)) return [0, 0, 0, 255];
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255, 255];
+      }
+
+      function compileDevCode(codeText, renderToCanvas) {
+        const text = typeof codeText === 'string' ? codeText : '';
+        const rawLines = text.split(/\r?\n/);
+        const lines = rawLines.map((l) => l.trim()).filter(Boolean);
+
+        devStatLines.textContent = `${rawLines.length.toLocaleString('en-US')} lines`;
+        devStatChars.textContent = `${text.length.toLocaleString('en-US')} chars`;
+
+        if (!lines.length) {
+          devStatDims.textContent = '--';
+          devStatMsg.textContent = 'المحرر فارغ';
+          devStatMsg.className = 'text-xs font-medium text-[#f59e0b] truncate max-w-full';
+          return { ok: false, error: 'المحرر فارغ' };
+        }
+
+        // Support BOTH v5 (ph=16x16) and v4 (photo=16x16pxl)
+        const headerMatch = lines[0].match(/^(?:ph|photo)\s*=\s*(\d+)\s*x\s*(\d+)\s*(?:pxl)?$/i);
+        if (!headerMatch) {
+          devStatDims.textContent = 'ERR';
+          devStatMsg.textContent = 'خطأ: السطر الأول يجب أن يكون ph=WxH (أو photo=WxHpxl)';
+          devStatMsg.className = 'text-xs font-medium text-[#ef4444] truncate max-w-full';
+          return { ok: false, error: 'السطر الأول يجب أن يكون ph=WxH أو photo=WxHpxl' };
+        }
+
+        const width = parseInt(headerMatch[1], 10);
+        const height = parseInt(headerMatch[2], 10);
+
+        if (width < 1 || height < 1 || width > MAX_DIMENSION || height > MAX_DIMENSION) {
+          const errText = `الأبعاد المسموحة من 1 إلى ${MAX_DIMENSION} بكسل فقط`;
+          devStatDims.textContent = `${width}×${height}`;
+          devStatMsg.textContent = `خطأ: ${errText}`;
+          devStatMsg.className = 'text-xs font-medium text-[#ef4444] truncate max-w-full';
+          return { ok: false, error: errText };
+        }
+
+        devStatDims.textContent = `${width}×${height}px`;
+
+        const palette = {};
+        const definedRows = new Uint8Array(height);
+        let definedCount = 0;
+
+        let imgData = null;
+        let data = null;
+        if (renderToCanvas) {
+          viewerCanvas.width = width;
+          viewerCanvas.height = height;
+          viewerCtx.imageSmoothingEnabled = false;
+          imgData = viewerCtx.createImageData(width, height);
+          data = imgData.data;
+          // Fill default opaque black so missing lines are visible instead of transparent
+          for (let i = 3; i < data.length; i += 4) data[i] = 255;
+        }
+
+        const colorCache = new Map();
+        function getCachedRgba(rawCol) {
+          let val = colorCache.get(rawCol);
+          if (!val) {
+            val = parseColorToRGBA(rawCol, palette);
+            colorCache.set(rawCol, val);
+          }
+          return val;
+        }
+
+        let autoRowIdx = 0;
+
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i];
+
+          // Support BOTH v5 (clr:...) and v4 (colors:...)
+          const paletteMatch = line.match(/^(?:clr|colors)\s*:\s*(.+)$/i);
+          if (paletteMatch) {
+            const pairs = splitTopLevelCommas(paletteMatch[1]);
+            for (let p = 0; p < pairs.length; p++) {
+              const eqIdx = pairs[p].indexOf('=');
+              if (eqIdx > 0) {
+                const key = pairs[p].slice(0, eqIdx).trim();
+                const val = pairs[p].slice(eqIdx + 1).trim();
+                palette[key] = val;
+              }
+            }
+            colorCache.clear();
+            continue;
+          }
+
+          // =================================================================
+          // PATH A: LEGACY v4 EXPLICIT LINE ("line 1: ...")
+          // =================================================================
+          const legacyMatch = line.match(/^line\s+(\d+)\s*:\s*(.+)$/i);
+          if (legacyMatch) {
+            const rowIdx = parseInt(legacyMatch[1], 10) - 1;
+            if (rowIdx < 0 || rowIdx >= height) continue;
+            autoRowIdx = rowIdx + 1;
+
+            if (!definedRows[rowIdx]) {
+              definedRows[rowIdx] = 1;
+              definedCount++;
+            }
+
+            if (!renderToCanvas) continue;
+
+            let body = legacyMatch[2].trim();
+            if (body.endsWith('*')) body = body.slice(0, -1).trim();
+
+            let excPart = null;
+            const excIndex = body.toUpperCase().indexOf(':EXC:');
+            if (excIndex !== -1) {
+              excPart = body.slice(excIndex + 5).trim();
+              body = body.slice(0, excIndex).trim();
+            }
+
+            const rowBase = rowIdx * width;
+
+            const rangeRegex = /"?(\d+)(?:-(\d+))?\s*=\s*\(([^)]+)\)/g;
+            let m;
+            while ((m = rangeRegex.exec(body)) !== null) {
+              const start = Math.max(1, parseInt(m[1], 10)) - 1;
+              const end = Math.min(width, parseInt(m[2] || m[1], 10)) - 1;
+              const rgba = getCachedRgba(m[3]);
+              for (let x = start; x <= end; x++) {
+                const idx = (rowBase + x) * 4;
+                data[idx] = rgba[0];
+                data[idx + 1] = rgba[1];
+                data[idx + 2] = rgba[2];
+                data[idx + 3] = rgba[3];
+              }
+            }
+
+            if (excPart) {
+              if (excPart.startsWith('(') && excPart.endsWith(')')) {
+                excPart = excPart.slice(1, -1);
+              }
+              const items = splitTopLevelCommas(excPart);
+              for (let k = 0; k < items.length; k++) {
+                const em = items[k].match(/^(\d+)(?:-(\d+))?\s*=\s*(.+)$/);
+                if (!em) continue;
+                const s = Math.max(1, parseInt(em[1], 10)) - 1;
+                const e = Math.min(width, parseInt(em[2] || em[1], 10)) - 1;
+                const rgba = getCachedRgba(em[3]);
+                for (let x = s; x <= e; x++) {
+                  const idx = (rowBase + x) * 4;
+                  data[idx] = rgba[0];
+                  data[idx + 1] = rgba[1];
+                  data[idx + 2] = rgba[2];
+                  data[idx + 3] = rgba[3];
+                }
+              }
+            }
+            continue;
+          }
+
+          // =================================================================
+          // PATH B: ULTRA-COMPACT v5.0 SEQUENTIAL LINE
+          // Format: BaseColor[:pos=col,start-end=col][*repeat]
+          // =================================================================
+          if (autoRowIdx >= height) continue;
+
+          let body = line;
+          let repeatCount = 1;
+
+          // Vertical repeat: *N (primary, zero spaces) or " xN" (human friendly)
+          const starRepMatch = body.match(/\*(\d+)$/);
+          if (starRepMatch) {
+            repeatCount = Math.max(1, parseInt(starRepMatch[1], 10));
+            body = body.slice(0, starRepMatch.index).trim();
+          } else {
+            const xRepMatch = body.match(/\s+x(\d+)$/i);
+            if (xRepMatch) {
+              repeatCount = Math.max(1, parseInt(xRepMatch[1], 10));
+              body = body.slice(0, xRepMatch.index).trim();
+            } else if (body.endsWith('*')) {
+              body = body.slice(0, -1).trim();
+            }
+          }
+
+          if (!body) continue;
+
+          const maxRep = Math.min(repeatCount, height - autoRowIdx);
+          for (let r = 0; r < maxRep; r++) {
+            const rIdx = autoRowIdx + r;
+            if (!definedRows[rIdx]) {
+              definedRows[rIdx] = 1;
+              definedCount++;
+            }
+          }
+
+          if (!renderToCanvas) {
+            autoRowIdx += maxRep;
+            continue;
+          }
+
+          // Split base color from exceptions on first ":"
+          const colonIdx = body.indexOf(':');
+          let basePart = colonIdx === -1 ? body : body.slice(0, colonIdx).trim();
+          let excPart = colonIdx === -1 ? '' : body.slice(colonIdx + 1).trim();
+
+          // Optional tolerance if user writes :EXC:(...) or (...) without "line X:"
+          if (excPart.toUpperCase().startsWith('EXC:')) {
+            excPart = excPart.slice(4).trim();
+          }
+          if (excPart.startsWith('(') && excPart.endsWith(')')) {
+            excPart = excPart.slice(1, -1);
+          }
+
+          // Render first target row
+          const firstRowBase = autoRowIdx * width;
+          const hasRangeBase = /^"?\d+(?:-\d+)?\s*=\s*\([^)]+\)/.test(basePart);
+
+          if (hasRangeBase) {
+            const rangeRegex = /"?(\d+)(?:-(\d+))?\s*=\s*\(([^)]+)\)/g;
+            let m;
+            while ((m = rangeRegex.exec(basePart)) !== null) {
+              const start = Math.max(1, parseInt(m[1], 10)) - 1;
+              const end = Math.min(width, parseInt(m[2] || m[1], 10)) - 1;
+              const rgba = getCachedRgba(m[3]);
+              for (let x = start; x <= end; x++) {
+                const idx = (firstRowBase + x) * 4;
+                data[idx] = rgba[0];
+                data[idx + 1] = rgba[1];
+                data[idx + 2] = rgba[2];
+                data[idx + 3] = rgba[3];
+              }
+            }
+          } else {
+            const baseRgba = getCachedRgba(basePart);
+            for (let x = 0; x < width; x++) {
+              const idx = (firstRowBase + x) * 4;
+              data[idx] = baseRgba[0];
+              data[idx + 1] = baseRgba[1];
+              data[idx + 2] = baseRgba[2];
+              data[idx + 3] = baseRgba[3];
+            }
+          }
+
+          if (excPart) {
+            const items = splitTopLevelCommas(excPart);
+            for (let k = 0; k < items.length; k++) {
+              const em = items[k].match(/^(\d+)(?:-(\d+))?\s*=\s*(.+)$/);
+              if (!em) continue;
+              const s = Math.max(1, parseInt(em[1], 10)) - 1;
+              const e = Math.min(width, parseInt(em[2] || em[1], 10)) - 1;
+              const rgba = getCachedRgba(em[3]);
+              for (let x = s; x <= e; x++) {
+                const idx = (firstRowBase + x) * 4;
+                data[idx] = rgba[0];
+                data[idx + 1] = rgba[1];
+                data[idx + 2] = rgba[2];
+                data[idx + 3] = rgba[3];
+              }
+            }
+          }
+
+          // Fast byte-copy for vertical repeats (*2, *50, etc.)
+          if (maxRep > 1) {
+            const rowByteLen = width * 4;
+            const firstByteStart = firstRowBase * 4;
+            const srcRowSlice = data.subarray(firstByteStart, firstByteStart + rowByteLen);
+            for (let r = 1; r < maxRep; r++) {
+              data.set(srcRowSlice, (autoRowIdx + r) * rowByteLen);
+            }
+          }
+
+          autoRowIdx += maxRep;
+        }
+
+        const missingLines = height - definedCount;
+
+        if (missingLines > 0) {
+          devStatMsg.textContent = `تنبيه: يوجد ${missingLines} سطر ناقص (تم تلوينها بالأسود)`;
+          devStatMsg.className = 'text-xs font-medium text-[#f59e0b] truncate max-w-full';
+        } else {
+          devStatMsg.textContent = `جاهز — ${width}×${height} (${(width * height).toLocaleString('en-US')} بكسل)`;
+          devStatMsg.className = 'text-xs font-medium text-[#10b981] truncate max-w-full';
+        }
+
+        if (renderToCanvas) {
+          viewerCtx.putImageData(imgData, 0, 0);
+          state.viewerSource = 'dev';
+          state.viewerLines = rawLines;
+          state.viewerTotalChars = text.length;
+          state.viewerWidth = width;
+          state.viewerHeight = height;
+          state.viewerImageData = imgData;
+          viewerDimsBadge.textContent = `${width}×${height}`;
+
+          if (missingLines > 0) {
+            viewerWarningBadge.textContent = `تنبيه: ${missingLines} سطر ناقص`;
+            viewerWarningBadge.classList.remove('hidden');
+          } else {
+            viewerWarningBadge.classList.add('hidden');
+          }
+        }
+
+        return { ok: true, width, height, missingLines };
+      }
+
+      // =========================================================================
+      // 6. ULTRA-COMPACT v5.0 ENCODER (AUTO-PALETTE >3 ROWS + VERTICAL RLE)
+      //    Shared by both Image Conversion & Binary .pxl Reconstruction
+      // =========================================================================
+      function buildCompactV5FromImageData(imgData, jobId, progressOffset, progressSpan, onComplete) {
+        const w = imgData.width;
+        const h = imgData.height;
+        const pixels = imgData.data;
+
+        // Compact per-row intermediate data
+        const rowDomColors = new Int32Array(h);
+        const rowRunArrays = new Array(h); // Int32Array of [start1, end1, colorInt, ...]
+        const rowAppearances = new Map();  // colorInt -> count of distinct rows containing it
+        const tokenCounts = new Map();     // colorInt -> total times emitted in text
+        const rowIntColors = new Int32Array(w);
+
+        let currentRow = 0;
+        const PASS1_CHUNK = 40;
+
+        // Pass 1: Compute dominant color, RLE runs, and per-row color frequencies
+        function runPass1() {
+          if (jobId !== state.convertJobId) return;
+          const endRow = Math.min(h, currentRow + PASS1_CHUNK);
+
+          for (let y = currentRow; y < endRow; y++) {
+            const rowBase = y * w;
+            const freqMap = new Map();
+            let dominantInt = 0;
+            let maxCount = 0;
+
+            for (let x = 0; x < w; x++) {
+              const idx = (rowBase + x) * 4;
+              const colorKey = (pixels[idx] << 16) | (pixels[idx + 1] << 8) | pixels[idx + 2];
+              rowIntColors[x] = colorKey;
+
+              const nextCount = (freqMap.get(colorKey) || 0) + 1;
+              freqMap.set(colorKey, nextCount);
+              if (nextCount > maxCount) {
+                maxCount = nextCount;
+                dominantInt = colorKey;
+              }
+            }
+
+            rowDomColors[y] = dominantInt;
+            const seenInRow = new Set();
+            seenInRow.add(dominantInt);
+            tokenCounts.set(dominantInt, (tokenCounts.get(dominantInt) || 0) + 1);
+
+            const runsTemp = [];
+            let x = 0;
+            while (x < w) {
+              const c = rowIntColors[x];
+              if (c !== dominantInt) {
+                let end = x;
+                while (end + 1 < w && rowIntColors[end + 1] === c) end++;
+                runsTemp.push(x + 1, end + 1, c);
+                seenInRow.add(c);
+                tokenCounts.set(c, (tokenCounts.get(c) || 0) + 1);
+                x = end + 1;
+              } else {
+                x++;
+              }
+            }
+
+            rowRunArrays[y] = runsTemp.length ? new Int32Array(runsTemp) : null;
+
+            seenInRow.forEach((c) => {
+              rowAppearances.set(c, (rowAppearances.get(c) || 0) + 1);
+            });
+          }
+
+          currentRow = endRow;
+          updateProcessing(progressOffset + (currentRow / h) * (progressSpan * 0.65));
+
+          if (currentRow < h) {
+            requestAnimationFrame(runPass1);
+          } else {
+            buildPaletteAndRunPass2();
+          }
+        }
+
+        // Build Auto-Palette for colors appearing in MORE than 3 rows
+        function buildPaletteAndRunPass2() {
+          if (jobId !== state.convertJobId) return;
+
+          const candidates = [];
+          rowAppearances.forEach((rowCnt, colorInt) => {
+            if (rowCnt >= AUTO_PALETTE_MIN_ROWS) {
+              candidates.push({ colorInt, uses: tokenCounts.get(colorInt) || rowCnt });
+            }
+          });
+
+          // Most frequently emitted colors get the shortest 1-letter aliases
+          candidates.sort((a, b) => b.uses - a.uses);
+
+          const letterCounters = Object.create(null);
+          const colorToAlias = new Map();
+          const clrEntries = [];
+
+          for (let i = 0; i < candidates.length; i++) {
+            const { colorInt, uses } = candidates[i];
+            const baseLetter = classifyColorLetter(colorInt);
+            const nextNum = (letterCounters[baseLetter] || 0) + 1;
+            const alias = nextNum === 1 ? baseLetter : `${baseLetter}${nextNum}`;
+
+            // Only include in clr: if it actually saves bytes overall
+            const savedPerUse = 6 - alias.length;
+            const defCost = alias.length + 8; // e.g. "W=ffffff,"
+            if (savedPerUse > 0 && uses * savedPerUse > defCost) {
+              letterCounters[baseLetter] = nextNum;
+              colorToAlias.set(colorInt, alias);
+              clrEntries.push(`${alias}=${colorIntToHexNoHash(colorInt)}`);
+            }
+          }
+
+          const codeLines = [`ph=${w}x${h}`];
+          let totalChars = codeLines[0].length;
+
+          if (clrEntries.length > 0) {
+            const clrLine = `clr:${clrEntries.join(',')}`;
+            codeLines.push(clrLine);
+            totalChars += clrLine.length + 1;
+          }
+
+          let y = 0;
+          let prevLineStr = null;
+          let repeatCount = 0;
+          const PASS2_CHUNK = 120;
+
+          function flushPrev() {
+            if (prevLineStr === null) return;
+            const finalLine = repeatCount > 1 ? `${prevLineStr}*${repeatCount}` : prevLineStr;
+            codeLines.push(finalLine);
+            totalChars += finalLine.length + 1;
+          }
+
+          function runPass2() {
+            if (jobId !== state.convertJobId) return;
+            const endY = Math.min(h, y + PASS2_CHUNK);
+
+            for (let row = y; row < endY; row++) {
+              const domInt = rowDomColors[row];
+              const domStr = colorToAlias.get(domInt) || colorIntToHexNoHash(domInt);
+              const runs = rowRunArrays[row];
+
+              let lineStr;
+              if (!runs) {
+                lineStr = domStr;
+              } else {
+                const excCount = runs.length / 3;
+                const excs = new Array(excCount);
+                for (let k = 0, p = 0; k < runs.length; k += 3, p++) {
+                  const s = runs[k];
+                  const e = runs[k + 1];
+                  const cInt = runs[k + 2];
+                  const cStr = colorToAlias.get(cInt) || colorIntToHexNoHash(cInt);
+                  excs[p] = s === e ? `${s}=${cStr}` : `${s}-${e}=${cStr}`;
+                }
+                lineStr = `${domStr}:${excs.join(',')}`;
+              }
+
+              // Release row array immediately to keep RAM minimal
+              rowRunArrays[row] = null;
+
+              if (lineStr === prevLineStr) {
+                repeatCount++;
+              } else {
+                flushPrev();
+                prevLineStr = lineStr;
+                repeatCount = 1;
+              }
+            }
+
+            y = endY;
+            updateProcessing(progressOffset + progressSpan * 0.65 + (y / h) * (progressSpan * 0.35));
+
+            if (y < h) {
+              requestAnimationFrame(runPass2);
+            } else {
+              flushPrev();
+              onComplete(codeLines, totalChars, clrEntries.length);
+            }
+          }
+
+          requestAnimationFrame(runPass2);
+        }
+
+        requestAnimationFrame(runPass1);
+      }
+
+      function extractSourceBuffer(img) {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const oCtx = off.getContext('2d', { willReadFrequently: true });
+        oCtx.imageSmoothingEnabled = false;
+        oCtx.drawImage(img, 0, 0, w, h);
+        return {
+          width: w,
+          height: h,
+          data: oCtx.getImageData(0, 0, w, h).data,
+        };
+      }
+
+      function convertPhotoToPxl(targetMaxRes, onDone) {
+        if (!state.photoSourceBuffer) return;
+
+        const srcW = state.photoSourceBuffer.width;
+        const srcH = state.photoSourceBuffer.height;
+        const srcData = state.photoSourceBuffer.data;
+        const { w, h } = computeScaledDims(srcW, srcH, targetMaxRes);
+
+        state.selectedRes = targetMaxRes;
+        resStripLabel.textContent = `${targetMaxRes}px`;
+
+        state.convertJobId++;
+        const jobId = state.convertJobId;
+        state.isConverting = true;
+
+        showProcessing(`جاري تحويل الصورة إلى ${w}×${h}...`, `v5.0 // ${targetMaxRes}PX // AUTO-PALETTE`);
+
+        viewerCanvas.width = w;
+        viewerCanvas.height = h;
+        viewerCtx.imageSmoothingEnabled = false;
+        const outImgData = viewerCtx.createImageData(w, h);
+        const dst = outImgData.data;
+
+        // Precompute exact nearest-neighbor X source coordinates (zero blending)
+        const srcXMap = new Int32Array(w);
+        for (let x = 0; x < w; x++) {
+          srcXMap[x] = Math.min(srcW - 1, Math.floor((x * srcW) / w));
+        }
+
+        // Fast chunked Nearest-Neighbor resize (0% -> 25%)
+        let sampleRow = 0;
+        const SAMPLE_CHUNK = 80;
+
+        function sampleBatch() {
+          if (jobId !== state.convertJobId) return;
+          const endRow = Math.min(h, sampleRow + SAMPLE_CHUNK);
+
+          for (let y = sampleRow; y < endRow; y++) {
+            const sy = Math.min(srcH - 1, Math.floor((y * srcH) / h));
+            const srcRowBase = sy * srcW;
+            const dstRowBase = y * w;
+            for (let x = 0; x < w; x++) {
+              const sIdx = (srcRowBase + srcXMap[x]) * 4;
+              const dIdx = (dstRowBase + x) * 4;
+              dst[dIdx] = srcData[sIdx];
+              dst[dIdx + 1] = srcData[sIdx + 1];
+              dst[dIdx + 2] = srcData[sIdx + 2];
+              dst[dIdx + 3] = 255;
+            }
+          }
+
+          sampleRow = endRow;
+          updateProcessing((sampleRow / h) * 25);
+
+          if (sampleRow < h) {
+            requestAnimationFrame(sampleBatch);
+          } else {
+            viewerCtx.putImageData(outImgData, 0, 0);
+            // Encode Ultra-Compact v5.0 code (25% -> 100%)
+            buildCompactV5FromImageData(outImgData, jobId, 25, 75, (codeLines, totalChars) => {
+              state.viewerSource = 'photo';
+              state.viewerLines = codeLines;
+              state.viewerTotalChars = totalChars;
+              state.viewerWidth = w;
+              state.viewerHeight = h;
+              state.viewerImageData = outImgData;
+              state.isConverting = false;
+
+              viewerDimsBadge.textContent = `${w}×${h}`;
+              viewerWarningBadge.classList.add('hidden');
+              compressionStatsBar.classList.add('hidden');
+              hideProcessing();
+
+              if (typeof onDone === 'function') onDone();
+            });
+          }
+        }
+
+        requestAnimationFrame(sampleBatch);
+      }
+
+      // =========================================================================
+      // 6B. PHASE 1 (3 RAW BYTES / PIXEL) + PHASE 2 (GZIP COMPRESSION STREAM)
+      // =========================================================================
+
+      // Header (9 bytes): 'P','X','L','B' (0..3) | Version 0x01 (4) | Width BE (5..6) | Height BE (7..8)
+      // Payload: Exactly 3 raw bytes (R, G, B) per pixel
+      function encodeToBinaryPxl(targetCanvas) {
+        const w = targetCanvas.width;
+        const h = targetCanvas.height;
+        const cCtx = targetCanvas.getContext('2d', { willReadFrequently: true });
+        const imgData = cCtx.getImageData(0, 0, w, h).data;
+
+        const out = new Uint8Array(9 + w * h * 3);
+        out[0] = 0x50; // 'P'
+        out[1] = 0x58; // 'X'
+        out[2] = 0x4C; // 'L'
+        out[3] = 0x42; // 'B'
+        out[4] = 0x01; // Version 1
+        out[5] = (w >> 8) & 0xff;
+        out[6] = w & 0xff;
+        out[7] = (h >> 8) & 0xff;
+        out[8] = h & 0xff;
+
+        let dst = 9;
+        const total = w * h * 4;
+        for (let src = 0; src < total; src += 4) {
+          out[dst++] = imgData[src];
+          out[dst++] = imgData[src + 1];
+          out[dst++] = imgData[src + 2];
+        }
+        return out;
+      }
+
+      async function compressGzip(uint8Array) {
+        if (typeof CompressionStream === 'undefined') {
+          return { data: uint8Array, gzipped: false };
+        }
+        const cs = new CompressionStream('gzip');
+        const writer = cs.writable.getWriter();
+        writer.write(uint8Array);
+        writer.close();
+        const response = new Response(cs.readable);
+        const ab = await response.arrayBuffer();
+        return { data: new Uint8Array(ab), gzipped: true };
+      }
+
+      async function decompressGzip(uint8Array) {
+        if (typeof DecompressionStream === 'undefined') {
+          throw new Error('المتصفح لا يدعم DecompressionStream لفك ضغط Gzip');
+        }
+        const ds = new DecompressionStream('gzip');
+        const writer = ds.writable.getWriter();
+        writer.write(uint8Array);
+        writer.close();
+        const response = new Response(ds.readable);
+        const ab = await response.arrayBuffer();
+        return new Uint8Array(ab);
+      }
+
+      async function saveCompressedPxl() {
+        if (!viewerCanvas.width || !viewerCanvas.height) {
+          showToast('لا توجد صورة لحفظها');
+          return;
+        }
+        try {
+          showProcessing('جاري التشفير الثنائي والضغط بـ Gzip...', 'PXLB (3 BYTES/PX) + GZIP');
+          updateProcessing(35);
+
+          const binaryPxl = encodeToBinaryPxl(viewerCanvas);
+          updateProcessing(65);
+
+          const { data: finalBytes, gzipped } = await compressGzip(binaryPxl);
+          updateProcessing(95);
+
+          const blob = new Blob([finalBytes], { type: 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `pxl-image-${viewerCanvas.width}x${viewerCanvas.height}.pxl`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 2500);
+
+          hideProcessing();
+
+          const rawTextBytes = state.viewerTotalChars || (viewerCanvas.width * viewerCanvas.height * 6);
+          const label = gzipped ? 'تم الحفظ (Bytes + Gzip)' : 'تم الحفظ (Bytes بدون Gzip)';
+          showCompressionStats(rawTextBytes, finalBytes.byteLength, label);
+        } catch (err) {
+          hideProcessing();
+          showToast('تعذر حفظ الملف المضغوط');
+        }
+      }
+
+      // Reconstruct readable Ultra-Compact v5.0 code from raw ImageData
+      function reconstructPxlCodeFromImageData(imgData, compressedFileSize, onDone) {
+        const w = imgData.width;
+        const h = imgData.height;
+
+        state.convertJobId++;
+        const jobId = state.convertJobId;
+        state.isConverting = true;
+
+        showProcessing('جاري إعادة بناء كود PXL-CODE v5.0...', `${w}×${h} // AUTO-PALETTE + RLE`);
+
+        buildCompactV5FromImageData(imgData, jobId, 0, 100, (codeLines, totalChars) => {
+          state.viewerSource = 'dev';
+          state.viewerLines = codeLines;
+          state.viewerTotalChars = totalChars;
+          state.viewerWidth = w;
+          state.viewerHeight = h;
+          state.viewerImageData = imgData;
+          state.isConverting = false;
+
+          // Also sync to devCode if within safe editor size
+          if (totalChars <= 500000) {
+            state.devCode = codeLines.join('\n');
+            codeEditor.value = state.devCode;
+            updateEditorGutter();
+          }
+
+          viewerDimsBadge.textContent = `${w}×${h}`;
+          viewerWarningBadge.classList.add('hidden');
+          hideProcessing();
+
+          if (compressedFileSize > 0) {
+            showCompressionStats(totalChars, compressedFileSize, 'تم فك الضغط وإعادة البناء');
+          }
+          if (typeof onDone === 'function') onDone();
+        });
+      }
+
+      // Open any .pxl file (auto-detects Gzip Binary PXLB, Raw Binary PXLB, or Plain Text v4/v5)
+      async function handleOpenPxlFile(file) {
+        if (!file) return;
+        try {
+          const ab = await file.arrayBuffer();
+          const bytes = new Uint8Array(ab);
+          if (bytes.length < 4) {
+            showToast('الملف فارغ أو غير صالح');
+            return;
+          }
+
+          const isGzip = bytes[0] === 0x1f && bytes[1] === 0x8b;
+          const isRawPxlb =
+            bytes[0] === 0x50 && bytes[1] === 0x58 && bytes[2] === 0x4C && bytes[3] === 0x42;
+
+          if (isGzip || isRawPxlb) {
+            showProcessing('جاري فك ضغط ملف .pxl...', 'GZIP -> PXLB BINARY');
+            updateProcessing(25);
+
+            const binary = isGzip ? await decompressGzip(bytes) : bytes;
+
+            if (
+              binary.length < 9 ||
+              binary[0] !== 0x50 ||
+              binary[1] !== 0x58 ||
+              binary[2] !== 0x4C ||
+              binary[3] !== 0x42
+            ) {
+              hideProcessing();
+              showToast('خطأ: ملف .pxl تالف أو ليس بصيغة PXLB');
+              return;
+            }
+
+            const w = (binary[5] << 8) | binary[6];
+            const h = (binary[7] << 8) | binary[8];
+            const expectedLen = 9 + w * h * 3;
+
+            if (w < 1 || h < 1 || w > MAX_DIMENSION || h > MAX_DIMENSION || binary.length < expectedLen) {
+              hideProcessing();
+              showToast('خطأ: أبعاد الملف غير صالحة أو البيانات ناقصة');
+              return;
+            }
+
+            viewerCanvas.width = w;
+            viewerCanvas.height = h;
+            viewerCtx.imageSmoothingEnabled = false;
+            const imgData = viewerCtx.createImageData(w, h);
+            const dst = imgData.data;
+
+            let src = 9;
+            const totalPixels = w * h;
+            for (let i = 0; i < totalPixels; i++) {
+              const d = i * 4;
+              dst[d] = binary[src++];
+              dst[d + 1] = binary[src++];
+              dst[d + 2] = binary[src++];
+              dst[d + 3] = 255;
+            }
+
+            viewerCtx.putImageData(imgData, 0, 0);
+
+            reconstructPxlCodeFromImageData(imgData, bytes.byteLength, () => {
+              viewerZoomSelect.value = 'fit';
+              switchView('viewer');
+            });
+          } else {
+            const text = new TextDecoder('utf-8').decode(bytes);
+            state.devCode = text;
+            codeEditor.value = text;
+            updateEditorGutter();
+            const res = compileDevCode(text, true);
+            if (!res.ok) {
+              showToast(res.error || 'خطأ في قراءة ملف .pxl النصي');
+              return;
+            }
+            compressionStatsBar.classList.add('hidden');
+            viewerZoomSelect.value = 'fit';
+            switchView('viewer');
+            showToast('تم فتح ملف .pxl النصي بنجاح');
+          }
+        } catch (err) {
+          hideProcessing();
+          showToast('تعذر فتح الملف — تأكد أنه ملف .pxl سليم');
+        }
+      }
+
+      // =========================================================================
+      // 7. VIEWER ZOOM, PIXEL INSPECTOR & RESOLUTION PICKERS
+      // =========================================================================
+      function applyViewerZoom() {
+        const w = state.viewerWidth;
+        const h = state.viewerHeight;
+        if (!w || !h) return;
+
+        const val = viewerZoomSelect.value;
+        if (val === 'fit') {
+          const rect = viewerStage.getBoundingClientRect();
+          const availW = Math.max(80, rect.width - 40);
+          const availH = Math.max(80, rect.height - 64);
+          const scale = Math.min(availW / w, availH / h);
+          const displayW = Math.max(1, Math.floor(w * scale));
+          const displayH = Math.max(1, Math.floor(h * scale));
+          viewerCanvas.style.width = `${displayW}px`;
+          viewerCanvas.style.height = `${displayH}px`;
+        } else {
+          const z = parseInt(val, 10) || 1;
+          viewerCanvas.style.width = `${w * z}px`;
+          viewerCanvas.style.height = `${h * z}px`;
+        }
+      }
+
+      function inspectPixelAtEvent(clientX, clientY) {
+        if (!state.viewerImageData) return;
+        const rect = viewerCanvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        const relX = (clientX - rect.left) / rect.width;
+        const relY = (clientY - rect.top) / rect.height;
+        const x = Math.floor(relX * state.viewerWidth);
+        const y = Math.floor(relY * state.viewerHeight);
+
+        if (x < 0 || x >= state.viewerWidth || y < 0 || y >= state.viewerHeight) {
+          pixelInspector.classList.add('hidden');
+          return;
+        }
+
+        const idx = (y * state.viewerWidth + x) * 4;
+        const d = state.viewerImageData.data;
+        const hex = `#${BYTE_TO_HEX[d[idx]]}${BYTE_TO_HEX[d[idx + 1]]}${BYTE_TO_HEX[d[idx + 2]]}`;
+
+        inspectorSwatch.style.backgroundColor = hex;
+        inspectorText.textContent = `row ${y + 1} | px ${x + 1} | ${hex}`;
+        pixelInspector.classList.remove('hidden');
+      }
+
+      function renderUploadResolutionOptions() {
+        uploadResGrid.innerHTML = '';
+        const origW = state.pendingImage ? state.pendingImage.naturalWidth : 0;
+        const origH = state.pendingImage ? state.pendingImage.naturalHeight : 0;
+
+        RESOLUTIONS.forEach((item) => {
+          const isSelected = state.selectedRes === item.value;
+          const dims = computeScaledDims(origW, origH, item.value);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSelected
+            ? 'w-full px-4 py-3 bg-white text-black border border-white flex items-center justify-between transition-colors cursor-pointer'
+            : 'w-full px-4 py-3 bg-[#0a0a0a] hover:bg-[#141414] text-white border border-[#222222] hover:border-[#666666] flex items-center justify-between transition-colors cursor-pointer';
+
+          btn.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-sm font-bold" dir="ltr">${item.label}</span>
+              <span class="text-xs ${isSelected ? 'text-[#333333]' : 'text-[#888888]'}">${item.tag}</span>
+            </div>
+            <span class="font-mono text-xs ${isSelected ? 'text-black font-bold' : 'text-[#10b981]'}" dir="ltr">${dims.w}×${dims.h}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            state.selectedRes = item.value;
+            updateUploadTargetPreview();
+            renderUploadResolutionOptions();
+          });
+
+          uploadResGrid.appendChild(btn);
+        });
+      }
+
+      function updateUploadTargetPreview() {
+        if (!state.pendingImage) return;
+        const dims = computeScaledDims(
+          state.pendingImage.naturalWidth,
+          state.pendingImage.naturalHeight,
+          state.selectedRes
+        );
+        uploadTargetPreview.textContent = `→ ${dims.w} × ${dims.h} px`;
+      }
+
+      function renderViewerResolutionList() {
+        viewerResList.innerHTML = '';
+        const origW = state.photoSourceBuffer ? state.photoSourceBuffer.width : 0;
+        const origH = state.photoSourceBuffer ? state.photoSourceBuffer.height : 0;
+
+        RESOLUTIONS.forEach((item) => {
+          const isCurrent = state.selectedRes === item.value;
+          const dims = computeScaledDims(origW, origH, item.value);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isCurrent
+            ? 'w-full px-4 py-3 bg-white text-black border border-white flex items-center justify-between cursor-pointer'
+            : 'w-full px-4 py-3 bg-black hover:bg-[#141414] text-white border border-[#222222] hover:border-white flex items-center justify-between transition-colors cursor-pointer';
+
+          btn.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-sm font-bold" dir="ltr">${item.label}</span>
+              <span class="text-xs ${isCurrent ? 'text-[#333333]' : 'text-[#888888]'}">${item.tag}</span>
+            </div>
+            <span class="font-mono text-xs ${isCurrent ? 'text-black font-bold' : 'text-[#10b981]'}" dir="ltr">${dims.w}×${dims.h}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            resExpandPanel.classList.add('hidden');
+            if (state.isConverting) return;
+            convertPhotoToPxl(item.value, () => {
+              viewerZoomSelect.value = 'fit';
+              applyViewerZoom();
+              showToast(`تم التحديث إلى ${item.label}`);
+            });
+          });
+
+          viewerResList.appendChild(btn);
+        });
+      }
+
+      function resetUploadScreen() {
+        state.pendingImage = null;
+        state.pendingFileName = '';
+        fileInput.value = '';
+        uploadStepA.classList.remove('hidden');
+        uploadStepB.classList.add('hidden');
+        uploadBtnRepick.classList.add('hidden');
+      }
+
+      function handlePickedFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('يرجى اختيار ملف صورة صالح');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.pendingImage = img;
+            state.pendingFileName = file.name;
+            uploadPreviewImg.src = ev.target.result;
+            uploadFileName.textContent = file.name;
+            uploadOrigDims.textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
+
+            uploadStepA.classList.add('hidden');
+            uploadStepB.classList.remove('hidden');
+            uploadBtnRepick.classList.remove('hidden');
+
+            updateUploadTargetPreview();
+            renderUploadResolutionOptions();
+          };
+          img.onerror = () => showToast('تعذر قراءة الصورة');
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => showToast('تعذر فتح الملف');
+        reader.readAsDataURL(file);
+      }
+
+      // =========================================================================
+      // 8. READ-ONLY CODE VIEWER (STRICTLY LAST 100 LINES ONLY — ZERO FREEZING)
+      // =========================================================================
+      function openReadOnlyCodeViewer(linesArray, totalChars, copyStatusText, copyStatusIsWarning) {
+        const totalLines = linesArray.length;
+        const last100 = linesArray.slice(-READONLY_LAST_LINES);
+        const shownCount = last100.length;
+
+        roCodeDisplay.textContent = last100.join('\n');
+        roScrollContainer.scrollTop = 0;
+
+        roRangeIndicator.textContent = `مشاهد فقط • عرض آخر ${shownCount} سطر من أصل ${totalLines.toLocaleString('en-US')} سطر`;
+        roStatSummary.textContent = `${totalLines.toLocaleString('en-US')} lines | ${totalChars.toLocaleString('en-US')} chars`;
+
+        roCopyStatus.textContent = copyStatusText;
+        roCopyStatus.className = copyStatusIsWarning
+          ? 'text-[#f59e0b] font-bold'
+          : 'text-[#10b981] font-bold';
+
+        switchView('readonly');
+      }
+
+      // =========================================================================
+      // 9. EDITOR GUTTER SYNC
+      // =========================================================================
+      function updateEditorGutter() {
+        const text = codeEditor.value;
+        let lineCount = 1;
+        for (let i = 0; i < text.length; i++) {
+          if (text.charCodeAt(i) === 10) lineCount++;
+        }
+        const cap = Math.min(lineCount, 2000);
+        const nums = new Array(cap);
+        for (let i = 0; i < cap; i++) nums[i] = i + 1;
+        editorGutter.textContent = nums.join('\n') + (lineCount > 2000 ? '\n...' : '');
+      }
+
+      // =========================================================================
+      // 10. EVENT LISTENERS
+      // =========================================================================
+
+      // HOME & HELP MODAL
+      document.getElementById('home-btn-help').addEventListener('click', () => {
+        helpModal.classList.remove('hidden');
+      });
+
+      document.getElementById('help-modal-close').addEventListener('click', () => {
+        helpModal.classList.add('hidden');
+      });
+
+      document.getElementById('help-btn-ok').addEventListener('click', () => {
+        helpModal.classList.add('hidden');
+      });
+
+      helpModal.addEventListener('click', (e) => {
+        if (e.target === helpModal) {
+          helpModal.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('help-btn-try-mini').addEventListener('click', () => {
+        helpModal.classList.add('hidden');
+        state.devCode = MINI_GUIDE_EXAMPLE;
+        codeEditor.value = MINI_GUIDE_EXAMPLE;
+        updateEditorGutter();
+        compileDevCode(MINI_GUIDE_EXAMPLE, false);
+        switchView('dev');
+        showToast('تم تحميل المثال الصغير (10×5)');
+      });
+
+      document.getElementById('home-btn-dev').addEventListener('click', () => {
+        codeEditor.value = state.devCode;
+        compileDevCode(state.devCode, false);
+        switchView('dev');
+      });
+
+      document.getElementById('home-btn-upload').addEventListener('click', () => {
+        resetUploadScreen();
+        switchView('upload');
+      });
+
+      document.getElementById('home-btn-open-pxl').addEventListener('click', () => {
+        pxlFileInput.value = '';
+        pxlFileInput.click();
+      });
+
+      pxlFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleOpenPxlFile(e.target.files[0]);
+        }
+      });
+
+      document.getElementById('compression-stats-close').addEventListener('click', () => {
+        compressionStatsBar.classList.add('hidden');
+      });
+
+      // PROGRAMMER MODE
+      document.getElementById('dev-btn-home').addEventListener('click', () => switchView('home'));
+
+      document.getElementById('dev-btn-upload').addEventListener('click', () => {
+        resetUploadScreen();
+        switchView('upload');
+      });
+
+      document.getElementById('dev-btn-open-pxl').addEventListener('click', () => {
+        pxlFileInput.value = '';
+        pxlFileInput.click();
+      });
+
+      document.getElementById('dev-btn-bulb').addEventListener('click', () => {
+        state.devCode = BULB_EXAMPLE;
+        codeEditor.value = BULB_EXAMPLE;
+        updateEditorGutter();
+        compileDevCode(BULB_EXAMPLE, false);
+        showToast('تم تحميل مثال اللمبة v5.0 (16×16)');
+      });
+
+      document.getElementById('dev-btn-save-pxl').addEventListener('click', () => {
+        state.devCode = codeEditor.value;
+        const result = compileDevCode(state.devCode, true);
+        if (!result.ok) {
+          showToast(result.error || 'خطأ في الكود');
+          return;
+        }
+        saveCompressedPxl();
+      });
+
+      document.getElementById('dev-btn-to-image').addEventListener('click', () => {
+        state.devCode = codeEditor.value;
+        const result = compileDevCode(state.devCode, true);
+        if (!result.ok) {
+          showToast(result.error || 'خطأ في الكود');
+          return;
+        }
+        viewerZoomSelect.value = 'fit';
+        switchView('viewer');
+      });
+
+      let devTypeTimer = null;
+      codeEditor.addEventListener('input', () => {
+        state.devCode = codeEditor.value;
+        updateEditorGutter();
+        clearTimeout(devTypeTimer);
+        devTypeTimer = setTimeout(() => {
+          compileDevCode(state.devCode, false);
+        }, 120);
+      });
+
+      codeEditor.addEventListener('scroll', () => {
+        editorGutter.scrollTop = codeEditor.scrollTop;
+      });
+
+      // UPLOAD SCREEN
+      document.getElementById('upload-btn-back').addEventListener('click', () => {
+        const backTarget = state.previousView === 'upload' ? 'home' : state.previousView;
+        switchView(backTarget);
+      });
+
+      document.getElementById('upload-btn-dev').addEventListener('click', () => {
+        codeEditor.value = state.devCode;
+        compileDevCode(state.devCode, false);
+        switchView('dev');
+      });
+
+      giantUploadZone.addEventListener('click', () => fileInput.click());
+      uploadBtnRepick.addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handlePickedFile(e.target.files[0]);
+        }
+      });
+
+      giantUploadZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        giantUploadZone.classList.add('border-white', 'bg-[#141414]');
+      });
+      giantUploadZone.addEventListener('dragleave', () => {
+        giantUploadZone.classList.remove('border-white', 'bg-[#141414]');
+      });
+      giantUploadZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        giantUploadZone.classList.remove('border-white', 'bg-[#141414]');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handlePickedFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      document.getElementById('upload-btn-confirm').addEventListener('click', () => {
+        if (!state.pendingImage || state.isConverting) return;
+        try {
+          state.photoSourceBuffer = extractSourceBuffer(state.pendingImage);
+        } catch (_) {
+          showToast('تعذر معالجة بيانات الصورة');
+          return;
+        }
+        convertPhotoToPxl(state.selectedRes, () => {
+          viewerZoomSelect.value = 'fit';
+          switchView('viewer');
+        });
+      });
+
+      // IMAGE VIEWER
+      document.getElementById('viewer-btn-dev').addEventListener('click', () => {
+        codeEditor.value = state.devCode;
+        compileDevCode(state.devCode, false);
+        switchView('dev');
+      });
+
+      document.getElementById('viewer-btn-new-photo').addEventListener('click', () => {
+        resetUploadScreen();
+        switchView('upload');
+      });
+
+      document.getElementById('viewer-btn-open-pxl').addEventListener('click', () => {
+        pxlFileInput.value = '';
+        pxlFileInput.click();
+      });
+
+      document.getElementById('viewer-btn-save-pxl-bin').addEventListener('click', () => {
+        saveCompressedPxl();
+      });
+
+      document.getElementById('viewer-btn-download').addEventListener('click', () => {
+        if (!viewerCanvas.width || !viewerCanvas.height) {
+          showToast('لا توجد صورة للحفظ');
+          return;
+        }
+        viewerCanvas.toBlob((blob) => {
+          if (!blob) {
+            showToast('تعذر إنشاء ملف PNG');
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `pxl-code-${state.viewerWidth}x${state.viewerHeight}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          showToast('تم حفظ الصورة (PNG)');
+        }, 'image/png');
+      });
+
+      resStripTrigger.addEventListener('click', () => {
+        if (!state.photoSourceBuffer) return;
+        renderViewerResolutionList();
+        resExpandPanel.classList.remove('hidden');
+      });
+
+      document.getElementById('res-panel-close').addEventListener('click', () => {
+        resExpandPanel.classList.add('hidden');
+      });
+
+      resExpandPanel.addEventListener('click', (e) => {
+        if (e.target === resExpandPanel) {
+          resExpandPanel.classList.add('hidden');
+        }
+      });
+
+      viewerZoomSelect.addEventListener('change', applyViewerZoom);
+
+      viewerCanvas.addEventListener('mousemove', (e) => inspectPixelAtEvent(e.clientX, e.clientY));
+      viewerCanvas.addEventListener('mouseleave', () => pixelInspector.classList.add('hidden'));
+      viewerCanvas.addEventListener('click', (e) => inspectPixelAtEvent(e.clientX, e.clientY));
+      viewerCanvas.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches && e.touches[0]) {
+            inspectPixelAtEvent(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+
+      // "عرض الكود" — THE ONLY BUTTON THAT COPIES THE CODE & OPENS READ-ONLY VIEWER
+      document.getElementById('viewer-btn-view-code').addEventListener('click', async () => {
+        const lines = state.viewerLines || [];
+        const totalChars = state.viewerTotalChars || 0;
+        const last100Text = lines.slice(-READONLY_LAST_LINES).join('\n');
+
+        let copiedFull = false;
+        let copiedFallback = false;
+
+        if (totalChars <= MAX_SAFE_CLIPBOARD_CHARS) {
+          try {
+            copiedFull = await copyTextSafe(lines.join('\n'));
+          } catch (_) {
+            copiedFull = false;
+          }
+        }
+
+        if (copiedFull) {
+          showToast('✓ تم نسخ الكود الكامل تلقائياً');
+          openReadOnlyCodeViewer(lines, totalChars, '✓ تم نسخ الكود الكامل تلقائياً', false);
+        } else {
+          try {
+            copiedFallback = await copyTextSafe(last100Text);
+          } catch (_) {
+            copiedFallback = false;
+          }
+
+          if (copiedFallback) {
+            showToast('الكود ضخم على الحافظة — تم نسخ آخر 100 سطر، وحمّل الكامل من .pxl');
+            openReadOnlyCodeViewer(lines, totalChars, 'تم نسخ آخر 100 سطر فقط (حمّل الكامل .pxl)', true);
+          } else {
+            showToast('الكود ضخم — استخدم زر تحميل الكود الكامل (.pxl)');
+            openReadOnlyCodeViewer(lines, totalChars, 'استخدم زر تحميل الكود الكامل (.pxl)', true);
+          }
+        }
+      });
+
+      // READ-ONLY CODE VIEWER
+      document.getElementById('ro-btn-back-image').addEventListener('click', () => switchView('viewer'));
+      document.getElementById('ro-btn-download-bin').addEventListener('click', () => {
+        saveCompressedPxl();
+      });
+      document.getElementById('ro-btn-download-full').addEventListener('click', () => {
+        downloadLinesAsPxlFile(state.viewerLines, `pxl-code-${state.viewerWidth}x${state.viewerHeight}.pxl`);
+      });
+      document.getElementById('ro-btn-home').addEventListener('click', () => switchView('home'));
+
+      window.addEventListener('resize', () => {
+        if (state.currentView === 'viewer') {
+          applyViewerZoom();
+        }
+      });
+
+      // =========================================================================
+      // 11. INITIALIZATION
+      // =========================================================================
+      window.addEventListener('load', () => {
+        codeEditor.value = state.devCode;
+        updateEditorGutter();
+        compileDevCode(state.devCode, true);
+      });
+    })();
+  </script>
+</body>
+</html>
